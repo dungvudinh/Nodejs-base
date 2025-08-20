@@ -1,0 +1,30 @@
+{
+  "name": "nodejs-base",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "cross-env BUILD_MODE=dev nodemon --exec babel-node ./src/server.js",
+    "production": "npm run build && cross-env BUILD_MODE=production node ./build/src/server.js",
+    "build-babel": "babel ./src -d ./build/src",
+    "clean": "rimraf build && mkdir build",
+    "lint": "eslint --fix ."
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.3",
+    "@babel/eslint-parser": "^7.28.0",
+    "@babel/node": "^7.28.0",
+    "@babel/plugin-transform-runtime": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/runtime": "^7.28.3",
+    "babel-plugin-module-resolver": "^5.0.2",
+    "cross-env": "^10.0.0",
+    "eslint": "^9.33.0",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}
